@@ -224,6 +224,7 @@ app.post('/api/passage-insights', async (request, response) => {
 app.get('/api/articles', (_request, response) => response.json({ articles: database.prepare('SELECT * FROM articles ORDER BY published_at DESC, id DESC').all() }))
 app.get('/api/sermons', (_request, response) => response.json({ sermons: database.prepare('SELECT * FROM sermons ORDER BY published_at DESC, id DESC').all() }))
 app.get('/api/worship/:type', (request, response) => {
+  response.set('Cache-Control', 'no-store')
   const type = String(request.params.type)
   if (!['zaboor', 'geet'].includes(type)) return response.status(400).json({ error: 'Invalid worship type' })
   return response.json({ items: database.prepare('SELECT * FROM worship_items WHERE type=? ORDER BY alphabet_key ASC, title ASC').all(type) })
